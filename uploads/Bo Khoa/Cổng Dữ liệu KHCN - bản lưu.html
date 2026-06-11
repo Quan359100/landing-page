@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cổng Dữ liệu Khoa học và Công nghệ Quốc gia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A5FB5;          /* primary institutional blue */
+    --navy-d:#074a8c;
+    --navy-l:#2b7fd0;
+    --red:#C8352E;           /* national red accent */
+    --red-d:#a82a25;
+    --gold:#e8a317;
+    --ink:#16202b;
+    --muted:#5b6b7a;
+    --line:#e3e7ec;
+    --bg:#f5f6f4;
+    --surface:#ffffff;
+    --surface-2:#f0f3f7;
+    --radius:14px;
+    --shadow-sm:0 1px 2px rgba(16,32,51,.06),0 1px 3px rgba(16,32,51,.05);
+    --shadow:0 6px 24px rgba(11,59,111,.10);
+    --shadow-lg:0 18px 48px rgba(11,59,111,.16);
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .serif{font-family:'Noto Serif',Georgia,serif}
+
+  /* ---------- Top utility bar ---------- */
+  .topbar{background:var(--navy-d);color:#cfe0f2;font-size:13px}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:38px}
+  .topbar a:hover{color:#fff}
+  .topbar .left{display:flex;gap:18px;align-items:center}
+  .topbar .right{display:flex;gap:6px;align-items:center}
+  .topbar .right a{padding:4px 10px;border-radius:6px;transition:background .15s}
+  .topbar .right a:hover{background:rgba(255,255,255,.10)}
+  .topbar .sep{width:1px;height:14px;background:rgba(255,255,255,.22)}
+  .lang b{color:#fff}
+
+  /* ---------- Masthead ---------- */
+  .masthead{background:var(--surface);border-bottom:1px solid var(--line)}
+  .masthead .wrap{display:flex;align-items:center;gap:22px;padding-top:18px;padding-bottom:18px}
+  .emblem{width:64px;height:64px;border-radius:50%;flex:none;
+    background:
+      repeating-linear-gradient(45deg,#fbe2c4 0 6px,#f6d6a8 6px 12px);
+    border:2px solid var(--gold);display:grid;place-items:center;
+    color:var(--red-d);font-size:9px;font-weight:700;text-align:center;line-height:1.1;text-transform:uppercase;letter-spacing:.4px}
+  .brand-titles{flex:1;min-width:0}
+  .brand-titles .org{color:var(--red-d);font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+  .brand-titles h1{font-size:25px;line-height:1.15;color:var(--navy);font-weight:700;margin-top:2px}
+  .brand-titles .sub{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .mast-search{flex:none;width:330px}
+  @media(max-width:900px){.mast-search{display:none}}
+  .mast-search form{display:flex;border:1.6px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff}
+  .mast-search input{flex:1;border:0;padding:11px 14px;font:inherit;font-size:14px;outline:none}
+  .mast-search button{border:0;background:var(--navy);color:#fff;padding:0 16px;cursor:pointer;font-size:15px}
+  .mast-search button:hover{background:var(--navy-l)}
+
+  /* ---------- Main nav (tách hẳn khỏi header) ---------- */
+  .mainnav{background:var(--navy);position:sticky;top:0;z-index:50;box-shadow:0 4px 14px rgba(8,43,82,.20);border-top:3px solid var(--gold);margin-top:10px}
+  .mainnav .wrap{display:flex;align-items:center;gap:2px}
+  .mainnav a{color:#dfeaf6;font-weight:500;font-size:14.5px;padding:14px 18px;position:relative;transition:color .15s}
+  .mainnav a:hover{color:#fff}
+  .mainnav a.active{color:#fff;font-weight:600}
+  .mainnav a.active::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:3px;background:var(--gold);border-radius:3px 3px 0 0}
+  .mainnav a:hover:not(.active){background:rgba(255,255,255,.06)}
+  .mainnav .spacer{flex:1}
+  .mainnav .cta{background:var(--red);color:#fff;font-weight:600;border-radius:8px;margin-left:8px;padding:9px 16px}
+  .mainnav .cta:hover{background:var(--red-d)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:
+      radial-gradient(1100px 480px at 78% -8%,rgba(232,163,23,.16),transparent 60%),
+      radial-gradient(900px 520px at 12% 120%,rgba(19,86,143,.30),transparent 55%),
+      linear-gradient(180deg,var(--navy) 0%,var(--navy-d) 100%);
+    color:#fff;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.06;
+    background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+    background-size:46px 46px}
+  .hero .wrap{position:relative;padding:46px 24px 54px;max-width:1100px;text-align:center}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#ffe1a8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:7px 16px;border-radius:100px}
+  .hero .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .hero h2{font-size:clamp(22px,3.5vw,40px);line-height:1.15;font-weight:700;margin:8px auto 0;max-width:none;white-space:nowrap}
+  @media(max-width:760px){.hero h2{white-space:normal}}
+  .hero p{color:#c6d7ea;font-size:17px;margin:16px auto 0;max-width:62ch}
+  .hero-search{margin:30px auto 0;max-width:720px;display:flex;background:#fff;border-radius:14px;padding:8px;box-shadow:var(--shadow-lg)}
+  .hero-search select{flex:none;-webkit-appearance:none;-moz-appearance:none;appearance:none;border:0;background:var(--surface-2) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235b6b7a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 12px center;color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:0 32px 0 16px;border-radius:9px;outline:none;cursor:pointer}
+  .hero-search input{flex:1;border:0;outline:none;font:inherit;font-size:15.5px;padding:0 16px;color:var(--ink);min-width:0}
+  .hero-search button{border:0;background:var(--red);color:#fff;font-weight:600;font-size:15px;padding:13px 26px;border-radius:9px;cursor:pointer;transition:background .15s}
+  .hero-search button:hover{background:var(--red-d)}
+  .hero-tags{margin-top:34px;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13.5px;color:#bcd0e6}
+  .hero-tags span{opacity:.8}
+  .hero-tags a{padding:5px 13px;border:1px solid rgba(255,255,255,.22);border-radius:100px;transition:.15s}
+  .hero-tags a:hover{background:rgba(255,255,255,.12);border-color:transparent}
+  @media(max-width:620px){.hero-search{flex-wrap:wrap;gap:8px}.hero-search select,.hero-search input{padding:12px 14px}.hero-search button{flex:1}}
+
+  /* ---------- Section frame ---------- */
+  section{padding:64px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+  .sec-head .kicker{color:var(--red);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+  .sec-head h3{font-size:clamp(24px,3vw,32px);color:var(--navy);font-weight:700;line-height:1.15;margin-top:6px}
+  .sec-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:60ch}
+  .sec-head .more{flex:none;color:var(--navy);font-weight:600;font-size:14px;border:1.5px solid var(--line);padding:10px 18px;border-radius:10px;transition:.15s;white-space:nowrap}
+  .sec-head .more:hover{border-color:var(--navy);background:var(--surface)}
+  @media(max-width:680px){.sec-head{flex-direction:column;align-items:flex-start}}
+
+  /* ---------- 8 DATASETS (priority block) ---------- */
+  .datasets{background:
+      linear-gradient(180deg,#fff 0%,#fbfcfd 100%);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+  .ds-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .datasets .sec-head h3{font-size:clamp(30px,3.6vw,42px)}
+  .datasets .sec-head .kicker{font-size:15px}
+  @media(max-width:1200px){.ds-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:1000px){.ds-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.ds-grid{grid-template-columns:1fr}}
+  .ds-card{position:relative;background:var(--surface);border:1px solid transparent;border-radius:var(--radius);padding:22px 20px 20px;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease;overflow:hidden;display:flex;flex-direction:column;min-height:188px}
+  .ds-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .ds-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .ds-ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accent-bg,#eef4fb);color:var(--accent,var(--navy))}
+  .ds-ico svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .ds-num{font-size:13px;font-weight:700;color:#c4ccd6;font-family:'Noto Serif',serif}
+  .ds-card h4{font-size:15px;color:var(--ink);font-weight:600;line-height:1.3;flex:1}
+  .ds-card .desc{color:var(--muted);font-size:13px;margin-top:5px;flex:1}
+  .ds-foot{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+  .ds-count{font-weight:700;color:var(--navy);font-size:18px}
+  .ds-count small{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+  .ds-arrow{color:var(--accent,var(--navy));font-weight:700;transition:transform .18s}
+  .ds-card:hover .ds-arrow{transform:translateX(4px)}
+  .ds-page{display:none}
+  .ds-page.active{display:grid;animation:dsFade .28s ease}
+  @keyframes dsFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ds-pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px}
+  .ds-pager .arrow{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.15s}
+  .ds-pager .arrow:hover:not([disabled]){border-color:var(--navy);background:var(--surface-2)}
+  .ds-pager .arrow[disabled]{opacity:.38;cursor:default}
+  .ds-dots{display:flex;gap:8px}
+  .ds-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#cdd6e0;cursor:pointer;padding:0;transition:.18s}
+  .ds-dots button.active{background:var(--navy);width:26px;border-radius:5px}
+
+  /* ---------- Stat strip ---------- */
+  .stats{background:var(--navy);color:#fff}
+  .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:46px 24px}
+  @media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:30px 20px}}
+  .stat{text-align:center;position:relative}
+  .stat:not(:last-child)::after{content:"";position:absolute;right:-10px;top:10%;height:80%;width:1px;background:rgba(255,255,255,.16)}
+  @media(max-width:760px){.stat::after{display:none}}
+  .stat .v{font-size:38px;font-weight:800;line-height:1;color:#fff}
+  .stat .v span{color:var(--gold)}
+  .stat .l{color:#bcd0e6;font-size:14px;margin-top:9px}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:880px){.svc-grid{grid-template-columns:1fr}}
+  .svc{display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);transition:.18s}
+  .svc:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .svc .ico{width:46px;height:46px;flex:none;border-radius:11px;background:#eef4fb;color:var(--navy);display:grid;place-items:center}
+  .svc .ico svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .svc h4{font-size:16px;color:var(--ink);font-weight:600}
+  .svc p{color:var(--muted);font-size:13.5px;margin-top:3px}
+
+  /* ---------- News ---------- */
+  .news{background:var(--surface);border-top:1px solid var(--line)}
+  .news-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:34px}
+  @media(max-width:880px){.news-grid{grid-template-columns:1fr}}
+  .feat{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .feat .ph{height:240px;background:repeating-linear-gradient(135deg,#e9eef4 0 14px,#e1e8f0 14px 28px);position:relative;display:grid;place-items:center;color:#9fb1c4;font-family:ui-monospace,monospace;font-size:12.5px;letter-spacing:.5px}
+  .feat .ph .tag{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-family:'Be Vietnam Pro';font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:6px;letter-spacing:.2px}
+  .feat .body{padding:20px 22px 24px}
+  .feat .date{color:var(--muted);font-size:12.5px;font-weight:500}
+  .feat h4{font-size:21px;color:var(--navy);font-weight:700;line-height:1.25;margin-top:8px}
+  .feat p{color:var(--muted);font-size:14.5px;margin-top:10px}
+  .nlist{display:flex;flex-direction:column}
+  .nitem{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .nitem:first-child{padding-top:0}
+  .nitem .d{flex:none;width:54px;text-align:center;border-right:2px solid var(--line);padding-right:14px}
+  .nitem .d .day{font-size:22px;font-weight:800;color:var(--navy);line-height:1}
+  .nitem .d .mon{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+  .nitem .t{font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;transition:color .15s}
+  .nitem:hover .t{color:var(--red)}
+  .nitem .t small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:4px}
+
+  /* ---------- Showcase / mockups ---------- */
+  image-slot{border:1px solid var(--line);background:#eef2f7;display:block}
+  .showcase{background:var(--surface);border-top:1px solid var(--line)}
+  .show-main{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}
+  @media(max-width:880px){.show-main{grid-template-columns:1fr}}
+  .show-hero-img{width:100%;height:438px;border-radius:var(--radius);box-shadow:var(--shadow)}
+  @media(max-width:880px){.show-hero-img{height:300px}}
+  .show-side{display:flex;flex-direction:column;gap:24px}
+  .show-side .card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--surface);box-shadow:var(--shadow-sm);flex:1;display:flex;flex-direction:column}
+  .show-side .card h4{color:var(--navy);font-size:15.5px;font-weight:700}
+  .show-side .card p{color:var(--muted);font-size:13px;margin:3px 0 12px}
+  .show-side .card image-slot{width:100%;flex:1;min-height:96px;border-radius:9px}
+  .show-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  @media(max-width:760px){.show-row{grid-template-columns:1fr}}
+  .show-tile{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);transition:.18s}
+  .show-tile:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .show-tile image-slot{width:100%;height:176px;border:0;border-bottom:1px solid var(--line)}
+  .show-tile .cap{padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .show-tile .cap .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+  .show-tile .cap h4{font-size:14.5px;color:var(--ink);font-weight:600}
+  .show-tile .cap p{font-size:12.5px;color:var(--muted)}
+
+  /* news thumbnails (restructured) */
+  .nitem{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+  .nitem .thumb{width:90px;height:66px;flex:none;border-radius:9px;overflow:hidden}
+  .nitem .thumb image-slot{width:100%;height:100%;border-radius:9px}
+  .nitem .c .nd{color:var(--red);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .nitem .c .nt{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35;margin-top:3px;transition:color .15s}
+  .nitem:hover .c .nt{color:var(--red)}
+
+  /* ---------- PII / Vietnam-only feature ---------- */
+  .pii{background:linear-gradient(180deg,#fbfaf6,#f5f3ec);border-top:1px solid var(--line)}
+  .pii-grid{display:grid;grid-template-columns:1fr;gap:28px}
+  .pii-note-full{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink);line-height:1.5;margin-bottom:18px}
+  .pii-note-full b{color:var(--red-d)}
+  @media(max-width:880px){.pii-grid{grid-template-columns:1fr}}
+  .pii-map{display:flex;flex-direction:column;gap:14px}
+  .pii-map image-slot{width:100%;flex:1;min-height:370px;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  .pii-map-note{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink);line-height:1.5}
+  .pii-map-note b{color:var(--red-d)}
+  .vnflag{width:36px;height:36px;flex:none;border-radius:7px;background:var(--red);color:var(--gold);display:grid;place-items:center;font-size:21px;line-height:1}
+  .pii-board{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 8px 16px;display:flex;flex-direction:column}
+  .pii-thead{display:grid;grid-template-columns:34px 1fr 96px 96px;gap:10px;align-items:center;padding:14px 16px 12px;color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+  .pii-thead span:nth-child(3),.pii-thead span:nth-child(4){text-align:right}
+  .rank2{list-style:none;margin:0;padding:0 6px 0}
+  .rank2 li{display:grid;grid-template-columns:34px 1fr 96px 96px;gap:10px;align-items:center;padding:13px 10px;border-radius:10px;transition:background .15s}
+  .rank2 li:nth-child(odd){background:var(--surface-2)}
+  .rank2 li:hover{background:#eaf2fb}
+  .rank2 .rk{width:27px;height:27px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:13px;display:grid;place-items:center}
+  .rank2 li:nth-child(1) .rk{background:var(--gold);border-color:transparent;color:#3a2a00}
+  .rank2 li:nth-child(2) .rk{background:#cfd8e2;border-color:transparent;color:#2a3a4a}
+  .rank2 li:nth-child(3) .rk{background:#e6c08a;border-color:transparent;color:#5a3a10}
+  .rank2 .pname{font-weight:600;font-size:15px;color:var(--ink)}
+  .rank2 .pv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+  .rank2 .pv.cb{color:var(--navy)}
+  .rank2 .pv.nv{color:var(--red-d)}
+  @media(max-width:560px){.pii-thead,.rank2 li{grid-template-columns:28px 1fr 64px 64px;gap:6px}.rank2 .pname{font-size:13.5px}.rank2 .pv{font-size:13.5px}}
+  .pii-tabs{display:flex;gap:4px;padding:7px;background:var(--surface-2);border-radius:11px}
+  .pii-tabs button{flex:1;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:9px 8px;border-radius:8px;cursor:pointer;transition:.15s}
+  .pii-tabs button.active{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+  .rank{list-style:none;padding:8px 14px 0;margin:0}
+  .rank li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .rank li:last-child{border-bottom:0}
+  .rk{width:27px;height:27px;flex:none;border-radius:7px;background:var(--surface-2);color:var(--muted);font-weight:700;font-size:13px;display:grid;place-items:center}
+  .rank li:nth-child(1) .rk{background:var(--gold);color:#3a2a00}
+  .rank li:nth-child(2) .rk{background:#cfd8e2;color:#2a3a4a}
+  .rank li:nth-child(3) .rk{background:#e6c08a;color:#5a3a10}
+  .rk-main{flex:1;min-width:0}
+  .rk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .rk-name{font-weight:600;font-size:14.5px;color:var(--ink)}
+  .rk-val{font-weight:700;font-size:14px;color:var(--navy);font-variant-numeric:tabular-nums;flex:none}
+  .rk-bar{height:7px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+  .rk-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--navy-l),var(--navy));width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .rank li:nth-child(1) .rk-bar i{background:linear-gradient(90deg,var(--gold),var(--red))}
+
+  /* ---------- Partners ---------- */
+  .partners{background:var(--surface-2);border-top:1px solid var(--line)}
+  .partners .wrap{padding:42px 24px;text-align:center}
+  .partners .lbl{color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:22px}
+  .plogos{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .plogos image-slot{width:158px;height:66px;border-radius:10px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-d);color:#aec4dc;font-size:14px}
+  .foot-top{border-bottom:1px solid rgba(255,255,255,.10)}
+  .foot-top .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding:50px 24px}
+  @media(max-width:820px){.foot-top .wrap{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.foot-top .wrap{grid-template-columns:1fr}}
+  .foot-brand .org{color:#fff;font-weight:700;font-size:15px}
+  .foot-brand p{margin-top:12px;line-height:1.7;font-size:13.5px}
+  .foot-col h5{color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
+  .foot-col a{display:block;padding:5px 0;transition:color .15s;font-size:13.5px}
+  .foot-col a:hover{color:#fff}
+  .foot-bot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;font-size:13px;color:#86a0bd;flex-wrap:wrap}
+  .foot-bot{background:#06223f}
+</style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="left">
+        <span>Thứ Hai, 09/06/2026</span>
+        <a href="#">Sơ đồ cổng</a>
+        <a href="#">Hỏi đáp</a>
+      </div>
+      <div class="right">
+        <a class="lang" href="#"><b>VI</b> | EN</a>
+        <span class="sep"></span>
+        <a href="#">Trợ giúp</a>
+        <a href="#">Kết nối API</a>
+        <span class="sep"></span>
+        <a href="#">Đăng nhập</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="wrap">
+      <div class="emblem">Quốc<br>huy</div>
+      <div class="brand-titles">
+        <div class="org">Bộ Khoa học và Công nghệ</div>
+        <div class="sub">Tích hợp · Chia sẻ · Khai thác dữ liệu KH&amp;CN</div>
+      </div>
+      <div class="mast-search">
+        <form onsubmit="return false">
+          <input type="text" placeholder="Tìm trên cổng…" aria-label="Tìm kiếm">
+          <button aria-label="Tìm">⌕</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN NAV -->
+  <nav class="mainnav">
+    <div class="wrap">
+      <a href="#" class="active">Trang chủ</a>
+      <a href="#datasets">Hệ thống thông tin</a>
+      <a href="#news">Thông tin &amp; hướng dẫn</a>
+      <a href="#lienhe">Liên hệ</a>
+      <span class="spacer"></span>
+      <a href="#datasets" class="cta">Khai thác dữ liệu</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-search">
+        <select aria-label="Phạm vi tìm kiếm">
+          <option>Tất cả CSDL</option>
+          <option>Nhiệm vụ KH&amp;CN</option>
+          <option>Tổ chức KH&amp;CN</option>
+          <option>Nhân lực KH&amp;CN</option>
+          <option>Công bố khoa học</option>
+        </select>
+        <input type="text" placeholder="Nhập từ khóa, mã nhiệm vụ, tên tổ chức…">
+        <button>Tìm kiếm</button>
+      </div>
+      <div class="hero-tags">
+        <span>Phổ biến:</span>
+        <a href="#">Trí tuệ nhân tạo</a>
+        <a href="#">Bán dẫn</a>
+        <a href="#">Chuyển đổi số</a>
+        <a href="#">Nông nghiệp công nghệ cao</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 NATIONAL DATASETS — PRIORITY BLOCK -->
+  <section class="datasets" id="datasets">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Trọng tâm cổng dữ liệu</div>
+          <h3>10 Cơ sở dữ liệu quốc gia về KH&amp;CN</h3>
+        </div>
+      </div>
+
+      <div id="dsPages"></div>
+      <div class="ds-pager" id="dsPager">
+        <button class="arrow" id="dsPrev" aria-label="Trang trước">‹</button>
+        <div class="ds-dots" id="dsDots"></div>
+        <button class="arrow" id="dsNext" aria-label="Trang sau">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <div class="stats" id="stats">
+    <div class="wrap">
+      <div class="stat"><div class="v">10</div><div class="l">Cơ sở dữ liệu quốc gia</div></div>
+      <div class="stat"><div class="v">2,4<span>M+</span></div><div class="l">Bản ghi dữ liệu</div></div>
+      <div class="stat"><div class="v">34</div><div class="l">Tỉnh/thành kết nối</div></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Khai thác &amp; tích hợp</div>
+          <h3>Dịch vụ trực tuyến</h3>
+        </div>
+      </div>
+      <div class="svc-grid">
+        <a class="svc" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+          <div><h4>Cổng dữ liệu mở (Open Data)</h4></div>
+        </a>
+        <a class="svc" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z"/></svg></span>
+          <div><h4>Đăng ký &amp; nộp hồ sơ</h4></div>
+        </a>
+        <a class="svc" href="#">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 19v-7m4 7V8m4 11v-4"/></svg></span>
+          <div><h4>Báo cáo &amp; trực quan hóa</h4></div>
+        </a>
+        <a class="svc" href="https://khcn.vista.gov.vn" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></span>
+          <div><h4>Hệ thống thông tin quốc gia về KH&amp;CN và ĐMST</h4></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Thông tin</div>
+          <h3>Tin tức &amp; Thông báo</h3>
+        </div>
+        <a href="#" class="more">Xem tất cả →</a>
+      </div>
+      <div class="news-grid">
+        <a class="feat" href="https://vnexpress.net/khoa-hoc-cong-nghe" target="_blank" rel="noopener">
+          <div class="ph"><image-slot id="feat-news" src="assets/event.png" style="width:100%;height:100%" shape="rect" placeholder="Ảnh sự kiện tiêu điểm · 1200×640"></image-slot><span class="tag">Tiêu điểm</span></div>
+          <div class="body">
+            <div class="date">VnExpress · Tin hoạt động</div>
+            <h4>Việt Nam xây dựng 10–15 trung tâm nghiên cứu, phòng thí nghiệm quốc gia về AI, bán dẫn</h4>
+          </div>
+        </a>
+        <div class="nlist">
+          <a class="nitem" href="https://baochinhphu.vn/khoa-giao/khoa-hoc-cong-nghe.htm" target="_blank" rel="noopener"><div class="thumb"><image-slot id="news-1" src="assets/news1.png" placeholder="Ảnh"></image-slot></div><div class="c"><div class="nd">Báo Chính phủ · Thị trường KH&amp;CN</div><div class="nt">Techmart 2026: hơn 100 công nghệ lên Sàn giao dịch KH&amp;CN quốc gia</div></div></a>
+          <a class="nitem" href="https://nhandan.vn/khoahoc-congnghe/" target="_blank" rel="noopener"><div class="thumb"><image-slot id="news-2" src="assets/news2.png" placeholder="Ảnh"></image-slot></div><div class="c"><div class="nd">Báo Nhân Dân · Sở hữu trí tuệ</div><div class="nt">Xây dựng CSDL quốc gia về thực thi quyền sở hữu trí tuệ</div></div></a>
+          <a class="nitem" href="https://vnexpress.net/chu-de/khoa-hoc-24" target="_blank" rel="noopener"><div class="thumb"><image-slot id="news-3" src="assets/news3.png" placeholder="Ảnh"></image-slot></div><div class="c"><div class="nd">VnExpress · Sự kiện</div><div class="nt">Công bố 9 sự kiện khoa học công nghệ tiêu biểu năm 2025</div></div></a>
+          <a class="nitem" href="https://baochinhphu.vn/khoa-giao/khoa-hoc-cong-nghe.htm" target="_blank" rel="noopener"><div class="thumb"><image-slot id="news-4" src="assets/news4.png" placeholder="Ảnh"></image-slot></div><div class="c"><div class="nd">Báo Chính phủ · Chính sách</div><div class="nt">Hướng dẫn về liêm chính khoa học và đạo đức nghề nghiệp trong nghiên cứu</div></div></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIETNAM-ONLY FEATURE: PII -->
+  <section class="pii" id="pii">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Riêng có của Việt Nam</div>
+          <h3>Đổi mới sáng tạo địa phương · PII 2025</h3>
+        </div>
+        <a href="#" class="more">Toàn bộ 34 tỉnh/thành →</a>
+      </div>
+      <div class="pii-grid">
+        <div class="pii-board">
+          <div class="pii-thead"><span>#</span><span>Tỉnh / Thành phố</span><span>Công bố</span><span>Nhiệm vụ</span></div>
+          <ol class="rank2" id="rankList"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <div class="partners">
+    <div class="wrap">
+      <div class="lbl">Đơn vị kết nối &amp; chia sẻ dữ liệu</div>
+      <div class="plogos">
+        <a href="#" target="_blank" rel="noopener"><image-slot id="logo-1" src="assets/logo1.png" placeholder="Logo"></image-slot></a>
+        <a href="#" target="_blank" rel="noopener"><image-slot id="logo-2" src="assets/logo2.png" placeholder="Logo"></image-slot></a>
+        <a href="#" target="_blank" rel="noopener"><image-slot id="logo-3" src="assets/logo3.png" placeholder="Logo"></image-slot></a>
+        <a href="#" target="_blank" rel="noopener"><image-slot id="logo-4" src="assets/logo4.png" placeholder="Logo"></image-slot></a>
+        <a href="#" target="_blank" rel="noopener"><image-slot id="logo-5" src="assets/logo5.png" placeholder="Logo"></image-slot></a>
+        <a href="#" target="_blank" rel="noopener"><image-slot id="logo-6" src="assets/logo6.png" placeholder="Logo"></image-slot></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="lienhe">
+    <div class="foot-top">
+      <div class="wrap">
+        <div class="foot-brand">
+          <div class="org">BỘ KHOA HỌC VÀ CÔNG NGHỆ</div>
+          <p>Cổng Dữ liệu Khoa học và Công nghệ Quốc gia.<br>Địa chỉ: 113 Trần Duy Hưng, Cầu Giấy, Hà Nội.<br>Điện thoại: (024) 3943 9731 · Email: cucthongtin@most.gov.vn</p>
+        </div>
+        <div class="foot-col">
+          <h5>Cơ sở dữ liệu</h5>
+          <a href="#">Nhiệm vụ KH&amp;CN</a>
+          <a href="#">Tổ chức KH&amp;CN</a>
+          <a href="#">Nhân lực KH&amp;CN</a>
+          <a href="#">Công bố khoa học</a>
+        </div>
+        <div class="foot-col">
+          <h5>Dịch vụ</h5>
+          <a href="#">Dữ liệu mở &amp; API</a>
+          <a href="#">Đăng ký nhiệm vụ</a>
+          <a href="#">Báo cáo thống kê</a>
+          <a href="#">Hướng dẫn sử dụng</a>
+        </div>
+        <div class="foot-col">
+          <h5>Liên kết</h5>
+          <a href="#">Cổng TTĐT Chính phủ</a>
+          <a href="#">most.gov.vn</a>
+          <a href="#">Dịch vụ công quốc gia</a>
+          <a href="#">Văn bản pháp luật</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div class="wrap">
+        <span>© 2026 Bộ Khoa học và Công nghệ. Bản quyền thuộc về Cục Thông tin KH&amp;CN Quốc gia.</span>
+        <span>Giấy phép số 123/GP-TTĐT · <a href="#" style="color:#cfe0f2;text-decoration:underline">Quản lý footer (PH6)</a></span>
+      </div>
+    </div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script>
+  // 10 national datasets — easy to edit
+  const DATASETS = [
+    {name:"Nhiệm vụ khoa học công nghệ", count:"248K", unit:"nhiệm vụ", color:"#0A5FB5", bg:"#e7f0fa",
+      icon:'<path d="M8 4h8a1 1 0 0 1 1 1v15l-5-3-5 3V5a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 11h4"/>'},
+    {name:"Công bố khoa học và chỉ số trích dẫn", count:"612K", unit:"công bố", color:"#7a1f6a", bg:"#f4eaf2",
+      icon:'<path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>'},
+    {name:"Tổ chức khoa học và công nghệ", count:"4.1K", unit:"tổ chức", color:"#1b6e4d", bg:"#e8f3ee",
+      icon:'<path d="M4 21h16M6 21V8l6-4 6 4v13"/><path d="M10 12h.01M14 12h.01M10 16h.01M14 16h.01"/>'},
+    {name:"Nhân lực khoa học và công nghệ", count:"96K", unit:"hồ sơ", color:"#8a4b12", bg:"#f6efe6",
+      icon:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>'},
+    {name:"Thống kê KH&CN", count:"320", unit:"bộ chỉ tiêu", color:"#0e7c86", bg:"#e6f4f5",
+      icon:'<path d="M5 19V5M5 19h14"/><path d="M9 19v-6M13 19v-9M17 19v-4"/>'},
+    {name:"Doanh nghiệp KH&CN", count:"3.2K", unit:"doanh nghiệp", color:"#0A5FB5", bg:"#e7f0fa",
+      icon:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/>'},
+    {name:"Thông tin Sở hữu trí tuệ", count:"540K", unit:"đối tượng", color:"#8a4b12", bg:"#f6efe6",
+      icon:'<path d="M12 3l8 4v5c0 4-3.4 7.4-8 9-4.6-1.6-8-5-8-9V7z"/><path d="M9 12l2 2 4-4"/>'},
+    {name:"Tiêu chuẩn đo lường chất lượng", count:"28K", unit:"tiêu chuẩn", color:"#1b6e4d", bg:"#e8f3ee",
+      icon:'<path d="M12 3v18M7 6h10M5 6l-2 6h6zM19 6l2 6h-6z"/>'},
+    {name:"Công nghệ, Công nghệ cao, Chuyển giao công nghệ", count:"18K", unit:"hồ sơ", color:"#C8352E", bg:"#fbeae9",
+      icon:'<circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4"/>'},
+    {name:"Thông tin về KH&CN trong khu vực và thế giới", count:"120K", unit:"tài liệu", color:"#0e7c86", bg:"#e6f4f5",
+      icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>'}
+  ];
+  const cardHTML = d => `
+    <a class="ds-card" href="#" style="--accent:${d.color};--accent-bg:${d.bg}">
+      <div class="ds-top">
+        <span class="ds-ico"><svg viewBox="0 0 24 24">${d.icon}</svg></span>
+      </div>
+      <h4>${d.name}</h4>
+      <div class="ds-foot">
+        <span class="ds-count">${d.count}<small>${d.unit}</small></span>
+        <span class="ds-arrow">→</span>
+      </div>
+    </a>`;
+  const PER = 5, pages = [];
+  for(let i=0;i<DATASETS.length;i+=PER) pages.push(DATASETS.slice(i,i+PER));
+  document.getElementById('dsPages').innerHTML = pages.map((pg,pi)=>`
+    <div class="ds-grid ds-page${pi===0?' active':''}" data-page="${pi}">${pg.map(cardHTML).join('')}</div>`).join('');
+  const dsDots = document.getElementById('dsDots');
+  dsDots.innerHTML = pages.map((_,i)=>`<button data-i="${i}" class="${i===0?'active':''}" aria-label="Trang ${i+1}"></button>`).join('');
+  let dsCur = 0;
+  function dsShow(n){
+    dsCur = Math.max(0, Math.min(pages.length-1, n));
+    document.querySelectorAll('.ds-page').forEach(p=>p.classList.toggle('active', +p.dataset.page===dsCur));
+    dsDots.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active', i===dsCur));
+    document.getElementById('dsPrev').disabled = dsCur===0;
+    document.getElementById('dsNext').disabled = dsCur===pages.length-1;
+  }
+  document.getElementById('dsPrev').onclick = ()=>dsShow(dsCur-1);
+  document.getElementById('dsNext').onclick = ()=>dsShow(dsCur+1);
+  dsDots.querySelectorAll('button').forEach(b=>b.onclick=()=>dsShow(+b.dataset.i));
+  dsShow(0);
+
+  // Tổng hợp Công bố & Nhiệm vụ theo tỉnh/thành
+  const PROV = [
+    ['Hà Nội',128500,9800],
+    ['TP. Hồ Chí Minh',119300,8400],
+    ['Hải Phòng',38200,2600],
+    ['Đà Nẵng',34700,2100],
+    ['Huế',28100,1700],
+    ['Cần Thơ',26400,1600],
+    ['Bắc Ninh',22800,1500],
+    ['Nghệ An',21500,1300],
+    ['Thanh Hóa',19800,1200],
+    ['Quảng Ninh',18600,1100]
+  ];
+  const f = n => n.toLocaleString('vi');
+  document.getElementById('rankList').innerHTML = PROV.map((r,i)=>`
+    <li><span class="rk">${i+1}</span>
+      <span class="pname">${r[0]}</span>
+      <span class="pv cb">${f(r[1])}</span>
+      <span class="pv nv">${f(r[2])}</span>
+    </li>`).join('');
+</script>
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#0b3b6f"/>
+    <rect x="30" y="30" width="40" height="40" rx="6" fill="#e8a317"/>
+    <text x="50" y="58" font-family="sans-serif" font-size="24" font-weight="700" fill="#0b3b6f" text-anchor="middle">CSDL</text>
+  </svg>
+</template>
+</body>
+</html>
